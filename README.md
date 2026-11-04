@@ -1,6 +1,6 @@
 # vincentnap.com
 
-Personal site of Vincent Nap, in the same Detroit: Become Human house style as Argus and Verhaal:
+Personal site of Vincent Nap, in the same Detroit: Become Human house style as Bencis KYC and Verhaal:
 the light menus of the game — white, navy ink, one android-blue accent, thin lines, corner
 brackets, spaced capitals.
 
