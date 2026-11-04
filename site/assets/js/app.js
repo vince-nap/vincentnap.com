@@ -18,9 +18,11 @@
    code hands over a beard trimmer (wireTrimmer).
 
    Tabs are hash links (#cv, #projects, #history, #contact), so a link on a
-   CV or LinkedIn can open one directly.
+   CV or LinkedIn can open one directly. A thesis presentation has its own:
+   #thesis/risk-by-design and so on (deck.js).
    ========================================================================== */
 import { createFace, ASSEMBLED_AT, FINISHED_AT } from './face.js?v=afc95fd133';
+import { createDecks } from './deck.js?v=25b7568958';
 
 const root = document.documentElement;
 root.classList.remove('no-js');
@@ -121,6 +123,7 @@ function show(id) {
   const wasOpen = body.classList.contains('open');
   const pane = id && document.getElementById(id);
   const valid = pane && pane.classList.contains('pane');
+  const same = valid && wasOpen && !pane.hidden;              // back from one of its presentations
   document.querySelectorAll('.pane').forEach((p) => { p.hidden = p !== pane; });
   tabs.forEach((a) => a.toggleAttribute('aria-current', false));
   if (!valid) {
@@ -131,7 +134,7 @@ function show(id) {
     const tab = tabs.find((a) => a.dataset.tab === id);
     if (tab) tab.setAttribute('aria-current', 'page');
     body.classList.add('open');
-    panel.scrollTop = 0;
+    if (!same) panel.scrollTop = 0;
     setWatermark(pane.dataset.title);
     document.title = `${pane.dataset.title} — Vincent Nap`;
   }
@@ -142,8 +145,27 @@ function show(id) {
 function fromHash() {
   let id = '';
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* a malformed link: the home screen */ }
-  show(id);
+  const [paneId, deckId] = id.split('/');
+  show(paneId);
+  if (paneId === 'thesis' && deckId) decks.open(deckId);
+  else { deckHere = false; decks.close(); }
 }
+
+/* ---------- theses: each opens its presentation over the page (deck.js) ---------- */
+let deckHere = false;     // opened by a click on this page, so closing it is a step back
+const decks = createDecks({
+  onOpen: () => { if (face) face.pause(); },
+  onClose: () => { if (face && document.visibilityState === 'visible') face.resume(); },
+  requestClose: () => {
+    if (deckHere) { deckHere = false; history.back(); return; }
+    history.replaceState(null, '', '#thesis');
+    fromHash();
+  },
+});
+document.querySelectorAll('[data-deck]').forEach((b) => b.addEventListener('click', () => {
+  deckHere = true;
+  location.hash = `thesis/${b.dataset.deck}`;
+}));
 
 function close() {
   if (location.hash) history.pushState(null, '', location.pathname + location.search);
@@ -153,7 +175,7 @@ function close() {
 window.addEventListener('hashchange', fromHash);
 $('.sluit').addEventListener('click', close);
 $('.merk').addEventListener('click', (e) => { e.preventDefault(); close(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && body.classList.contains('open')) close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && body.classList.contains('open') && !decks.isOpen()) close(); });
 tabs.forEach((a) => a.addEventListener('click', (e) => {
   // clicking the open tab again closes it
   if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); close(); }
@@ -161,7 +183,7 @@ tabs.forEach((a) => a.addEventListener('click', (e) => {
 // a click outside the panel and the menu closes it (only a click that also started
 // outside, so selecting text in the panel and letting go outside does not)
 let downOutside = false;
-const outside = (el) => !el.closest('#paneel, #menu');
+const outside = (el) => !el.closest('#paneel, #menu, #deck');
 document.addEventListener('pointerdown', (e) => { downOutside = outside(e.target); });
 document.addEventListener('click', (e) => {
   if (body.classList.contains('open') && downOutside && outside(e.target)) close();
@@ -428,7 +450,7 @@ async function main() {
   document.addEventListener('visibilitychange', () => {
     const hidden = document.visibilityState === 'hidden';
     root.classList.toggle('rustig', hidden);
-    if (hidden) face.pause(); else face.resume();
+    if (hidden) face.pause(); else if (!decks.isOpen()) face.resume();
   });
 }
 

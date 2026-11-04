@@ -20,8 +20,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/assets/fonts/barlow-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=2a6ac97e1a">
-<script type="module" src="/assets/js/app.js?v=2df1b4ce4c"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=c2c82b3f42">
+<script type="module" src="/assets/js/app.js?v=36c7801809"></script>
 </head>
 <body class="intro">
 
@@ -66,6 +66,7 @@
     <li><a href="#history" data-tab="history"><span class="tab-label">Brief History</span><span class="tab-kort">History</span></a></li>
     <li><a href="#contact" data-tab="contact"><span class="tab-label">Contact</span><span class="tab-kort">Contact</span></a></li>
     <li><a href="#skills" data-tab="skills"><span class="tab-label">Skills</span><span class="tab-kort">Skills</span></a></li>
+    <li><a href="#thesis" data-tab="thesis"><span class="tab-label">Theses</span><span class="tab-kort">Theses</span></a></li>
   </ul>
 </nav>
 
@@ -531,6 +532,64 @@
       </li>
     </ol>
   </section>
+
+  <!-- ================================================================= THESES
+       One card per thesis. "View the presentation" opens its slides (deck.js), which
+       live in decks.html in the assets/thesis folder; the .docx files sit next to it. -->
+  <section class="pane" id="thesis" data-title="Theses" aria-labelledby="h-thesis" hidden>
+    <header class="pane-kop">
+      <span class="pane-nr">06</span>
+      <h2 id="h-thesis">Theses</h2>
+      <p class="pane-sub">Two theses and a research paper, each as a presentation</p>
+    </header>
+    <div class="scripties">
+      <article class="project project-hoofd scriptie">
+        <span class="project-nr">01</span>
+        <div class="project-kop">
+          <h3>Risk by Design</h3>
+          <span class="scriptie-soort">Master’s thesis</span>
+        </div>
+        <p class="scriptie-onder">Internal asset partitioning in Dutch public company groups: the live 800-pound gorilla</p>
+        <p class="project-meta">June 2026 · University of Amsterdam · LL.M. Law &amp; Finance · Supervisor prof. R.J. de Weijs</p>
+        <p>Corporate groups are designed, and their design decides who bears what risk. The thesis derives eight publicly observable methods of internal asset partitioning from the literature, screens all twenty-nine AEX firms against them, and follows the two strongest non-financial cases — Ahold Delhaize and Shell — through five years of annual reports and the Dutch trade register. Both partition by design, in opposite architectures.</p>
+        <ul class="scriptie-feiten"><li><b>29</b>AEX firms screened</li><li><b>8</b>Methods of partitioning</li><li><b>2</b>Case studies</li><li><b>21</b>Slides</li></ul>
+        <div class="scriptie-knoppen">
+          <button class="knop knop-speel" type="button" data-deck="risk-by-design">View the presentation</button>
+          <a class="knop knop-klein" href="/assets/thesis/Risk_by_Design_VHR_Nap.docx" download="Risk by Design — V.H.R. Nap.docx">Download thesis (.docx, 9 MB)</a>
+        </div>
+      </article>
+      <article class="project scriptie">
+        <span class="project-nr">02</span>
+        <div class="project-kop">
+          <h3>Quasi-fiduciary transfer</h3>
+          <span class="scriptie-soort">Bachelor’s thesis</span>
+        </div>
+        <p class="scriptie-onder">Quasi-fiduciaire overdracht — constructions that transfer ownership while working as security</p>
+        <p class="project-meta">June 2025 · University of Amsterdam · LL.B. Law · Supervisor prof. mr. A.F. Salomons</p>
+        <p>Since 1992, art. 3:84(3) BW has barred the transfer of ownership for security, yet Sogelease left room for constructions that pass ownership while serving as security. The thesis asks which of these quasi-fiduciary transfers exist and how they should be qualified, builds a five-part test, and applies it to factoring, covered bonds and financial collateral arrangements with close-out netting.</p>
+        <ul class="scriptie-feiten"><li><b>5</b>Elements in the test</li><li><b>3</b>Constructions examined</li><li><b>10</b>Slides</li></ul>
+        <div class="scriptie-knoppen">
+          <button class="knop knop-speel" type="button" data-deck="quasi-fiduciary-transfer">View the presentation</button>
+          <!-- the thesis itself (.docx) follows: put it in /assets/thesis/ and add a download link like the others -->
+        </div>
+      </article>
+      <article class="project scriptie">
+        <span class="project-nr">03</span>
+        <div class="project-kop">
+          <h3>International Law with Teeth</h3>
+          <span class="scriptie-soort">Research paper</span>
+        </div>
+        <p class="scriptie-onder">A how-to guide on exploiting bilateral investment treaties under ICSID</p>
+        <p class="project-meta">November 2024 · Osgoode Hall Law School · International Investment Law · Prof. G. van Harten</p>
+        <p>A deliberately provocative how-to guide: how low is the bar to become a protected “investor” with an “investment”, and could an investor engineer a claim against a state? Access turns out to be easy — incorporation beats control, and timing is everything. Provoking the expropriation is the bottleneck. The answer: a hesitant yes, but…</p>
+        <ul class="scriptie-feiten"><li><b>$1.77bn</b>Occidental v. Ecuador</li><li><b>5</b>Steps to a claim</li><li><b>11</b>Slides</li></ul>
+        <div class="scriptie-knoppen">
+          <button class="knop knop-speel" type="button" data-deck="international-law-with-teeth">View the presentation</button>
+          <a class="knop knop-klein" href="/assets/thesis/International_Law_with_Teeth_V_Nap.docx" download="International Law with Teeth — V. Nap.docx">Download paper (.docx, 0.4 MB)</a>
+        </div>
+      </article>
+    </div>
+  </section>
 </main>
 
 <!-- The easter egg (app.js): four quick taps on the face open the code box; the right
@@ -560,6 +619,29 @@
   </svg>
 </div>
 <button class="knop knop-klein scheer-uit" id="scheer-uit" type="button" hidden>Put the trimmer down</button>
+
+<!-- The presentations of the Theses tab (deck.js). data-bron: the file with the slides. -->
+<div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="Presentation" tabindex="-1" data-bron="/assets/thesis/decks.html?v=528d5f6c54" hidden>
+  <div class="deck-balk">
+    <p class="deck-titel"></p>
+    <div class="deck-teller" aria-hidden="true"><span class="deck-nu">00</span><span class="deck-van"></span></div>
+    <a class="knop knop-klein deck-download" href="#thesis" hidden>Download .docx</a>
+    <button class="deck-sluit" type="button" aria-label="Close the presentation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="deck-podium"></div>
+  <div class="deck-voet">
+    <button class="deck-pijl deck-vorige" type="button" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <ol class="deck-voortgang" aria-label="Slides"></ol>
+    <button class="deck-pijl deck-volgende" type="button" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <p class="deck-status" role="status" aria-live="polite"></p>
+</div>
 
 <footer id="voet">
   <span>© <span id="jaar">2026</span> Vincent Nap</span>

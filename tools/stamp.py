@@ -4,10 +4,11 @@ Stamps the site's assets with a fingerprint of their contents, so a browser neve
 keeps an old copy after a deploy (the file names themselves never change):
 
   index.html   /assets/css/site.css?v=<hash>   /assets/js/app.js?v=<hash>
-  app.js       import ... from './face.js?v=<hash>'
+               data-bron="/assets/thesis/decks.html?v=<hash>"   (the thesis slides)
+  app.js       import ... from './face.js?v=<hash>'   and   './deck.js?v=<hash>'
   face.json    "version": <hash of face.bin>   (face.js loads face.bin?v=<version>)
 
-Run after changing CSS, JS or the face model:
+Run after changing CSS, JS, the thesis slides or the face model:
     python3 tools/stamp.py
 """
 import hashlib
@@ -43,9 +44,12 @@ def main():
     with open(meta_path, 'w') as fh:
         json.dump(meta, fh, indent=1)
     rewrite('assets/js/app.js', r"'\./face\.js(\?v=[0-9a-f]+)?'", f"'./face.js?v={digest('assets/js/face.js')}'")
+    rewrite('assets/js/app.js', r"'\./deck\.js(\?v=[0-9a-f]+)?'", f"'./deck.js?v={digest('assets/js/deck.js')}'")
+    rewrite('index.html', r'/assets/thesis/decks\.html(\?v=[0-9a-f]+)?', f"/assets/thesis/decks.html?v={digest('assets/thesis/decks.html')}")
     rewrite('index.html', r'/assets/js/app\.js(\?v=[0-9a-f]+)?', f"/assets/js/app.js?v={digest('assets/js/app.js')}")
     rewrite('index.html', r'/assets/css/site\.css(\?v=[0-9a-f]+)?', f"/assets/css/site.css?v={digest('assets/css/site.css')}")
     print('stamped: face.bin', meta['version'], '· face.js', digest('assets/js/face.js'),
+          '· deck.js', digest('assets/js/deck.js'), '· decks.html', digest('assets/thesis/decks.html'),
           '· app.js', digest('assets/js/app.js'), '· site.css', digest('assets/css/site.css'))
 
 

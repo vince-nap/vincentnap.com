@@ -6,8 +6,8 @@ brackets, spaced capitals.
 
 On load, dots fly in from in front of the screen and swirl into a generic 3D head with long,
 wavy hair — all of it dots, no lines; a scan line runs down it. The head follows the cursor, the
-date and time tick top right, and five tabs open on the left: Curriculum Vitae, Projects,
-Brief History, Contact, Skills. Opening or closing a tab blows the head apart into dots that
+date and time tick top right, and six tabs open on the left: Curriculum Vitae, Projects,
+Brief History, Contact, Skills, Theses. Opening or closing a tab blows the head apart into dots that
 gather again at its new place.
 
 ```
@@ -16,6 +16,8 @@ site/                    everything that is served (Render publishes this folder
   assets/css/site.css    the house style
   assets/js/app.js       the opening, the clock, the tabs
   assets/js/face.js      the face in WebGL2 (no libraries)
+  assets/js/deck.js      the thesis presentations (a slide deck over the page)
+  assets/thesis/         decks.html (the slides of all presentations) and the theses as .docx
   assets/face/face.bin   the head model (built by tools/face/build_generic.py)
   assets/fonts/          Barlow (OFL) and TeX Gyre Termes (GUST), served from this site
 tools/face/              builds face.bin (see tools/face/README.md)
@@ -30,7 +32,7 @@ python3 -m http.server 8000 -d site     # then open http://localhost:8000
 
 `http://localhost:8000/?freeze=2.5` holds the opening at 2.5 s, for looking at it frame by frame.
 
-After changing CSS, JS or the face model, run `python3 tools/stamp.py` before committing. It stamps
+After changing CSS, JS, the thesis slides or the face model, run `python3 tools/stamp.py` before committing. It stamps
 each file reference with a fingerprint of the contents (`site.css?v=…`), so browsers fetch the new
 version instead of a cached old one.
 
@@ -41,12 +43,34 @@ a project is one `<article class="project">`; a history step is one `<li class="
 existing one and change the text. The CV tab's "Download CV (PDF)" button serves the original CV,
 `site/assets/cv/CV_Vincent_Nap.pdf`: replace that file to update it.
 
-Short links work once deployed: `vincentnap.com/cv`, `/projects`, `/history`, `/contact`, `/skills`
-(also `vincentnap.com/#cv` and so on).
+Short links work once deployed: `vincentnap.com/cv`, `/projects`, `/history`, `/contact`, `/skills`,
+`/thesis` (also `vincentnap.com/#cv` and so on). A presentation has its own link:
+`vincentnap.com/#thesis/risk-by-design`, `#thesis/quasi-fiduciary-transfer`, `#thesis/international-law-with-teeth`.
 
 A skill in the Skills tab is one `<details class="project vaardigheid">` card: the tags list where
 it comes from, and each source in its trace is one `<li class="knoop">`. Every source should be an
 entry on the CV.
+
+## The theses and their presentations
+
+The Theses tab (`<section id="thesis">` in `index.html`) has one card per thesis. "View the
+presentation" opens its slides over the whole page: arrows or ← →, Home/End, a swipe on a phone,
+Escape or × to close. The slides live in `site/assets/thesis/decks.html`, one
+`<template id="deck-…">` per presentation, and are fetched only when one opens, so the landing page
+stays light.
+
+- A slide is one `<section class="dia" aria-label="…">`. Everything in it with class `b` builds in,
+  in document order. Numbers with `data-tel="…"` count up.
+- Charts are inline SVG, drawn from the data in the theses (screening scores, severities, balance
+  sheets, guarantees). Only presentation attributes — the CSP allows no `style` attributes. A group
+  with class `reeks groei-x` (or `groei-y`, `pop`, `teken-reeks`) animates its children in turn.
+- The download button in a presentation comes from `data-docx` and `data-docx-naam` on its
+  `<template>`; the card in the tab has its own link.
+- **The bachelor's thesis (.docx) is still to come.** Put it in `site/assets/thesis/`, add a
+  download link to its card (there is a comment where), and `data-docx`/`data-docx-naam` to
+  `<template id="deck-quasi-fiduciary-transfer">`.
+
+After changing `decks.html`, run `python3 tools/stamp.py`.
 
 ## The easter egg
 
@@ -87,7 +111,8 @@ In the site itself:
   `app.js` also blanks the page if it finds itself in a frame, for when the headers are missing.
 - **HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP, CORP** in the headers.
 - No `innerHTML`, `eval` or inline scripts; no third-party scripts, fonts or trackers; every
-  external link has `rel="noopener"`.
+  external link has `rel="noopener"`. The one parse of HTML is `deck.js` reading this site's own
+  `decks.html` with `DOMParser`; nothing in it runs (templates are inert, scripts are not executed).
 - `robots.txt` keeps the CV PDF (home address, phone number) out of search results.
 - `/.well-known/security.txt` says where to report a problem (renew `Expires` yearly).
 

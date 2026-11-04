@@ -26,6 +26,12 @@ services:
       - type: redirect
         source: /skills
         destination: /#skills
+      - type: redirect
+        source: /thesis
+        destination: /#thesis
+      - type: redirect
+        source: /theses
+        destination: /#thesis
     # security headers. NB: Render applies these only to a service created from this
     # Blueprint; for a service created by hand, add them under Settings -> Headers.
     # The CSP is also in index.html, so it holds either way.
@@ -69,3 +75,6 @@ services:
       - path: /assets/face/*
         name: Cache-Control
         value: public, max-age=86400
+      - path: /assets/thesis/*
+        name: Cache-Control
+        value: public, max-age=3600
