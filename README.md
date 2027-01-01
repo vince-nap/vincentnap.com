@@ -32,7 +32,8 @@ GitHub (main) ── tools/deploy.sh ──► Render (static site, serves site/
 ```
 
 Render does not hear about pushes to this repository, which is why `tools/deploy.sh` asks for the
-deploy. Most likely Render's GitHub app was never given this repository and reads it only because it is
+deploy. It has Render clear its cache as well: without that, files taken out of `site/` stay online at
+their old address. Most likely Render's GitHub app was never given this repository and reads it only because it is
 public. So before making it private, add it under GitHub → Settings → Applications → Render →
 Configure; otherwise deploys will stop.
 
