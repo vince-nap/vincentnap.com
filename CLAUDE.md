@@ -70,7 +70,7 @@ What Vincent asked for on 1 January 2027, in this order: the feel of a mainstrea
 white in Times New Roman, justified so that it fills; red details; the stream kept as a feature; at the
 left top an actual Roman bust of Marcus Aurelius, a photograph; no name on the page (it is only in the
 title of the browser tab and, for those who cannot see the bust, in its description); all of it more
-humble; the topics under a dropdown.
+humble; the topics under a dropdown; a more elegant word for the stream, which is now called Meander.
 
 Humble means that nothing is larger, heavier or redder than it has to be: a small bust, type of an ordinary
 size, headings a third larger than the text, hairlines, no filled shapes, no effects. Before adding

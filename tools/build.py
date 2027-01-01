@@ -40,6 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 URL = 'https://www.vincentnap.com'  # vincentnap.com redirects here
 AMSTERDAM = ZoneInfo('Europe/Amsterdam')
 NOW = datetime.now(timezone.utc)
+STREAM = 'Meander'  # what the stream is called on the site
 BUST = (264, 328)  # size of site/aurelius.webp
 
 
@@ -201,7 +202,7 @@ def asset(out, name):
 def page(out, categories, *, path, title, about, main):
     def link(to, name):
         return f'<a href="{to}"{" aria-current=page" if to == path else ""}>{name}</a>'
-    nav, logo = link('/', 'Stream'), 'h1' if path == '/' else 'p'
+    nav, logo = link('/', STREAM), 'h1' if path == '/' else 'p'
     if categories:
         listed = '\n'.join(f'<li>{link(c.path, title_of(c))}</li>' for c in categories)
         nav += f'\n<details{"" if path == "/" else " class=here"}>\n<summary>Topics</summary>\n<ul>\n{listed}\n</ul>\n</details>'
@@ -250,7 +251,7 @@ def stream_page(out, entries, categories):
 {text}
 </div>
 </article>''')
-    return page(out, categories, path='/', title='Vincent Nap', about='Vincent Nap, a stream of consciousness.',
+    return page(out, categories, path='/', title='Vincent Nap', about=f'{STREAM}, a stream of consciousness by Vincent Nap.',
                 main='\n'.join(articles) or '<p>Nothing written yet.</p>')
 
 
@@ -268,7 +269,7 @@ def quotation(scraps, here):
     first, lines = scraps[0], []
     for before, s in zip([None, *scraps], scraps):
         if before and left_out(before, s).strip():
-            lines.append(f'<p class="skip"><a href="/#{s.id}" aria-label="Where this goes on in the stream">…</a></p>')
+            lines.append(f'<p class="skip"><a href="/#{s.id}" aria-label="Where this goes on in the full text">…</a></p>')
         also = ', '.join(f'<a href="{c.path}#{s.id}" aria-label="The same passage under {html.escape(c.name)}">'
                          f'{html.escape(c.name)}</a>' for c in s.categories if c is not here)
         lines.append((f'<p class="note">{also}</p>\n' if also else '')

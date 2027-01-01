@@ -11,8 +11,9 @@ content/scraps.toml   ─┘                     site/on/<topic>/            a p
                                              site/feed.xml               the stream as a feed
 ```
 
-- **The stream.** A thin red line under a passage says that it also stands under a topic, and leads there.
-  On a wide screen the margin says which.
+- **The stream** is called Meander on the site (`STREAM` in `tools/build.py`), after the winding river
+  Maeander, which reached the sea near Miletus, the city of Thales. A thin red line under a passage says
+  that it also stands under a topic, and leads there. On a wide screen the margin says which.
 - **A topic.** Passages from one text are shown as one quotation; each "…" leads to the place in the stream
   where it goes on. A passage has to match the stream word for word, or the build stops.
 - **The dropdown** is a plain `<details>` and needs no script. While it is open, the word "Topics" has an
