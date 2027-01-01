@@ -16,7 +16,7 @@ call() {
 pick() { python3 -c "import json, sys; d = json.load(sys.stdin); print($1)"; }
 
 git fetch -q origin main
-commit=$(git rev-parse origin/main)
+commit=$(git rev-parse FETCH_HEAD)  # not origin/main: a clone of one branch does not keep that up to date
 service=$(call "$api/services?name=vincentnap.com" | pick 'd[0]["service"]["id"]')
 deploy=$(call -X POST "$api/services/$service/deploys" -d '{}' | pick 'd["id"]')
 
