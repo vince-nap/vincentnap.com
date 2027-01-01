@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 URL = 'https://www.vincentnap.com'  # vincentnap.com redirects here
 AMSTERDAM = ZoneInfo('Europe/Amsterdam')
 NOW = datetime.now(timezone.utc)
-LONG = 150  # words from which an entry opens with a large initial
+LONG = 150  # words from which an entry opens with a large initial, if that is a capital
 BUST = (1064, 1338)  # proportions of site/bust.svg
 
 
@@ -241,11 +241,18 @@ def page(out, categories, *, path, title, about, main):
 '''
 
 
+def initial(entry):
+    """Whether the entry opens with a large initial. A small letter does not fill the three lines."""
+    kind, text = entry.blocks[0]
+    first = re.search(r'[^\W_]', text)
+    return kind == 'text' and entry.words >= LONG and first and not first[0].islower()
+
+
 def stream_page(out, entries, categories):
     articles = []
     for e in entries:
         text = '\n'.join(block_html(e, n) for n in range(len(e.blocks)))
-        long = ' long' if e.words >= LONG and e.blocks[0][0] == 'text' else ''
+        long = ' long' if initial(e) else ''
         articles.append(f'''<article id="{e.id}">
 <a class="date" href="#{e.id}"><time datetime="{e.at.isoformat(timespec="minutes")}">{day(e.at)}, {e.at:%H:%M}</time></a>
 <div class="text{long}" lang="{e.lang}">
