@@ -34,7 +34,7 @@ from types import SimpleNamespace as Thing
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = 'https://vincentnap.com'
+URL = 'https://www.vincentnap.com'  # vincentnap.com redirects here
 AMSTERDAM = ZoneInfo('Europe/Amsterdam')
 NOW = datetime.now(timezone.utc)
 DRY_AFTER = 60  # days until the ink is black; the same number is in site/ink.js

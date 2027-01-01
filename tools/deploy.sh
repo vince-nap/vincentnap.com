@@ -37,7 +37,7 @@ deployed=$(printf '%s' "$answer" | pick 'd["commit"]["id"]')
 page=$(mktemp)
 trap 'rm -f "$page"' EXIT
 for _ in $(seq 8); do
-  if ! curl -fsS -m 20 -o "$page" https://vincentnap.com/; then
+  if ! curl -fsSL -m 20 -o "$page" https://vincentnap.com/; then
     echo "Render has $commit live, but the page itself could not be opened from here" >&2
     exit 2
   fi
