@@ -23,7 +23,7 @@ deploy=$(call -X POST "$api/services/$service/deploys" -d '{}' | pick 'd["id"]')
 status=
 for _ in $(seq 60); do
   answer=$(call "$api/services/$service/deploys/$deploy")
-  status=$(echo "$answer" | pick 'd["status"]')
+  status=$(printf '%s' "$answer" | pick 'd["status"]')  # not echo: it would unescape the JSON
   case $status in
     live) break ;;
     *failed | canceled | deactivated) echo "deploy $deploy: $status" >&2; exit 1 ;;
@@ -31,7 +31,7 @@ for _ in $(seq 60); do
   sleep 3
 done
 [ "$status" = live ] || { echo "deploy $deploy is still $status after three minutes" >&2; exit 1; }
-deployed=$(echo "$answer" | pick 'd["commit"]["id"]')
+deployed=$(printf '%s' "$answer" | pick 'd["commit"]["id"]')
 [ "$deployed" = "$commit" ] || { echo "Render deployed $deployed, but main is at $commit" >&2; exit 1; }
 
 page=$(mktemp)
