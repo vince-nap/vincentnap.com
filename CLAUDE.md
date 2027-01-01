@@ -9,9 +9,11 @@ Work on `main`. `site/` is what is served; its HTML is built, so never edit that
 
 ## When Vincent pastes writing
 
-Publish it at once, without asking, exactly as it is: no corrections, no title, no trimming, typos
-included. One paste is one entry, however long it is. If a slip seems to change the meaning, publish
-first and mention it afterwards.
+Publish it at once, without asking, in Vincent's own words: no title, no trimming, no better sentences.
+Only what is plainly a slip of the keys is mended, because Vincent asked for that on 1 January 2027: a
+misspelled word, a missing apostrophe, a word that fell out, is there twice or changed places. Style,
+punctuation, and sentences that could be mended in more than one way stay as they are; publish first
+and mention those afterwards. One paste is one entry, however long it is.
 
 Stop and ask, in one line, only when:
 
@@ -29,13 +31,16 @@ The steps:
    Do not retype more than a few lines, because typos get mended without anyone noticing. Copy the
    message from the session's log (`~/.claude/projects/*/*.jsonl`, which also has the time it was sent)
    with a few lines of Python, and check that the file is the same as what was sent.
-3. Look for scraps (below).
-4. `python3 tools/build.py`, commit (`Stream: 2027-01-31-0914`), push to `main`, `tools/deploy.sh`.
+3. Mend the slips, each with an exact replacement that occurs once, and look at the list of changed
+   words: nothing else may differ from what was sent. A spelling checker finds the misspelled words
+   (`apt-get install hunspell hunspell-en-gb hunspell-nl`), only reading finds "the both suffer".
+4. Look for scraps (below).
+5. `python3 tools/build.py`, commit (`Stream: 2027-01-31-0914`), push to `main`, `tools/deploy.sh`.
    A push alone does not update the site.
-5. Reply in a line or two: that it is live, the link (`https://vincentnap.com/#2027-01-31-0914`), and
-   what was cut from it and why, if anything was.
+6. Reply in a few lines: that it is live, the link (`https://vincentnap.com/#2027-01-31-0914`), which
+   words were mended, and what was cut from it and why, if anything was.
 
-To change or withdraw an entry, edit or delete its file and do step 4. The build stops if a scrap
+To change or withdraw an entry, edit or delete its file and do step 5. The build stops if a scrap
 still quotes what is gone. Git keeps old versions: if something was withdrawn because it should not
 be public, say that it is still in the history.
 

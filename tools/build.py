@@ -4,7 +4,7 @@
     python3 tools/build.py
 
 content/stream/2027-01-31-0914.en.txt
-    One entry, exactly as it was pasted. The file name says when (Amsterdam time) and in
+    One entry, as it was pasted, with its spelling mended. The file name says when (Amsterdam time) and in
     which language. A blank line starts a new paragraph; a line break stays a line break,
     unless it is between two long lines of prose: those are shown as paragraphs too.
     Only *italic*, **bold**, [links](https://...), bare URLs, "> " quotes, a "# title" and a
