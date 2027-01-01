@@ -17,12 +17,12 @@ content/scraps.toml   ─┘                     site/on/<subject>/          a p
   on the left, newest on top. Passages from one text are shown as one quotation; each "…" leads to the
   place in the stream where it goes on. A passage has to match the stream word for word, or the build stops.
 - **The look.** Black on white in Times New Roman, set in full lines, with red for what is about the text:
-  where you are, dates, subjects. Times New Roman was drawn for The Times, which has a coat of arms in the
-  middle of its name; here it is a bust. Devices without Times New Roman get Tinos, which has the same widths.
-- **The bust** is Marcus Aurelius, Roman, AD 161–180, in the Metropolitan Museum in New York, traced as a
-  linocut from a [photograph by Steerpike](https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Metropolitan_Museum.png)
-  that is in the public domain. `site/bust.svg` is the whole of it, `site/favicon.svg` the head with fewer
-  and heavier strokes. `icon.png` and `card.png` (shown with shared links) are made from these.
+  where you are, dates, subjects. Devices without Times New Roman get Tinos, which has the same widths.
+- **The bust** is Marcus Aurelius, Roman, AD 161–180, in the Metropolitan Museum in New York. It was cut out
+  of a [photograph by Steerpike](https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Metropolitan_Museum.png)
+  that is in the public domain, and got a little more light and less of the yellow. `site/aurelius.webp` is
+  the bust; `icon.png` (browser tab), `touch.png` (home screen) and `card.png` (shared links) are from the
+  same photograph.
 
 No scripts, no dependencies, no trackers, nothing from other servers. To see it locally:
 
@@ -51,5 +51,7 @@ Earlier sites, each complete on a branch of its own:
 - `shelf/2026-detroit`: the face, the CV, the projects and the theses.
 - `shelf/2027-blotter`: this site on its first day, in blue ink that dried to black, the subjects on
   pink blotting paper.
+
+The present look began with the name in large letters around a drawn bust: commit `8220e54`.
 
 To bring one back, point Render at that branch: the service → Settings → Branch, then deploy.

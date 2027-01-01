@@ -62,10 +62,13 @@ Reread the whole stream after each new entry and see whether a thought has come 
 ## Design
 
 What Vincent asked for on 1 January 2027: the feel of a mainstream website; black text on white in Times
-New Roman, justified so that it fills; red details; a Roman bust as the logo; the stream kept as a
-feature, and tabs for the subjects.
+New Roman, justified so that it fills; red details; the stream kept as a feature, and tabs for the
+subjects. At the left top an actual Roman bust of Marcus Aurelius, a photograph; the name in large
+letters and a drawn bust were there first and Vincent had them taken out. So no name on the page: it is
+only in the title of the browser tab and, for those who cannot see the bust, in its description.
 
 Red is for what is about the text (where you are, dates, subjects, the line under a passage that is also
 elsewhere), never for the text itself; the large initial of a long entry is the one exception. Everything
-shares the two edges of one column. The page is white on every device, so there is no dark version.
-Nothing on the site is in Vincent's voice except what Vincent wrote.
+shares the two edges of one column; only a wide screen has the bust in the margin left of it and the
+names of the subjects in the margin right of it. The page is white on every device, so there is no dark
+version. Nothing on the site is in Vincent's voice except what Vincent wrote.

@@ -2,8 +2,7 @@
 
    Black on white in Times New Roman, set in full lines. Red is for what is about the text and not
    the text itself: where you are, dates, subjects, and the pencil line under a passage that also
-   stands under a subject. Times New Roman was drawn for The Times, whose name has a coat of arms
-   in the middle; here that is Marcus Aurelius. */
+   stands under a subject. */
 
 :root {
   color-scheme: only light;
@@ -36,13 +35,14 @@ ul { list-style: none; }
   ::view-transition-old(tab), ::view-transition-new(tab) { height: 100%; object-fit: cover; overflow: clip; }
 }
 
-/* the nameplate fills the column: --fill is how wide it is in its own letters */
-header { container-type: inline-size; }
-.name { --fill: 8.66; font-size: calc(min(100vw - 2.5rem, var(--column)) / var(--fill)); font-size: calc(100cqi / var(--fill)); }
-.name a { display: flex; justify-content: space-between; align-items: flex-end; color: #000; text-decoration: none; }
-.name span { line-height: .675; letter-spacing: .02em; text-transform: uppercase; padding-bottom: .14em; }
-.name span:last-child { margin-right: -.02em; }
-.name img { flex: 0 1 1.75em; width: 1.75em; min-width: 0; height: auto; }
+/* the bust, at the left top: in the margin beside the column, or where there is none, on the line above it */
+header { position: relative; }
+.logo { width: clamp(7rem, 24vw, 11rem); }
+.logo a, .logo img { display: block; }
+.logo img { width: 100%; height: auto; }
+@media (min-width: 75rem) {
+  .logo { position: absolute; top: 0; right: calc(100% + 2rem); width: min(16rem, calc(50vw - var(--column) / 2 - 3.25rem)); }
+}
 
 .tabs { display: flex; flex-wrap: wrap; border-top: 2px solid; }
 .tabs li { flex: 1 1 auto; border-bottom: 1px solid #000; }

@@ -41,7 +41,7 @@ URL = 'https://www.vincentnap.com'  # vincentnap.com redirects here
 AMSTERDAM = ZoneInfo('Europe/Amsterdam')
 NOW = datetime.now(timezone.utc)
 LONG = 150  # words from which an entry opens with a large initial, if that is a capital
-BUST = (1064, 1338)  # proportions of site/bust.svg
+BUST = (528, 657)  # size of site/aurelius.webp
 
 
 def stop(message):
@@ -202,7 +202,7 @@ def asset(out, name):
 def page(out, categories, *, path, title, about, main):
     tabs = [('/', 'Stream'), *((c.path, title_of(c)) for c in categories)]
     tabs = '\n'.join(f'<li><a href="{to}"{" aria-current=page" if to == path else ""}>{name}</a></li>' for to, name in tabs)
-    name = 'h1' if path == '/' else 'p'
+    logo = 'h1' if path == '/' else 'p'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -218,15 +218,14 @@ def page(out, categories, *, path, title, about, main):
 <meta property="og:description" content="{about}">
 <meta property="og:image" content="{URL}{asset(out, 'card.png')}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{asset(out, 'icon.png')}" type="image/png" sizes="180x180">
-<link rel="icon" href="{asset(out, 'favicon.svg')}" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="{asset(out, 'icon.png')}">
+<link rel="icon" href="{asset(out, 'icon.png')}" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="{asset(out, 'touch.png')}">
 <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="Vincent Nap">
 <link rel="stylesheet" href="{asset(out, 'style.css')}">
 </head>
 <body>
 <header>
-<{name} class="name"><a href="/"><span>Vincent</span> <img src="{asset(out, 'bust.svg')}" alt="" width="{BUST[0]}" height="{BUST[1]}"> <span>Nap</span></a></{name}>
+<{logo} class="logo"><a href="/"><img src="{asset(out, 'aurelius.webp')}" alt="Vincent Nap" width="{BUST[0]}" height="{BUST[1]}"></a></{logo}>
 <nav aria-label="Subjects">
 <ul class="tabs">
 {tabs}
