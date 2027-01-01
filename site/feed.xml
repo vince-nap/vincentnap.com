@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
 <id>https://www.vincentnap.com/</id><title>Vincent Nap</title><author><name>Vincent Nap</name></author>
-<link href="https://www.vincentnap.com/"/><link rel="self" href="https://www.vincentnap.com/feed.xml"/><updated>2027-01-01T14:11:47+00:00</updated>
-
+<link href="https://www.vincentnap.com/"/><link rel="self" href="https://www.vincentnap.com/feed.xml"/><updated>2027-01-01T15:40:00+01:00</updated>
+<entry xml:lang="en"><id>https://www.vincentnap.com/#2027-01-01-1540</id><title>1 January 2027</title><link href="https://www.vincentnap.com/#2027-01-01-1540"/><updated>2027-01-01T15:40:00+01:00</updated><content type="html">&lt;p&gt;I dont know what ill write about, how exciting.&lt;/p&gt;</content></entry>
 </feed>
