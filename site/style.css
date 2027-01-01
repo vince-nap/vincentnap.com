@@ -109,7 +109,11 @@ article, section { scroll-margin-top: var(--line); }
 section { margin-top: calc(3 * var(--line)); }
 section h2.margin { font-size: 1em; margin-bottom: calc(.5 * var(--line)); }
 .blotter .text blockquote { margin: 0; position: relative; }
-.blotter .text blockquote + blockquote { margin-top: var(--line); }
+.blotter .text blockquote + blockquote { margin-top: calc(1.5 * var(--line)); }
+.blotter .text p { text-indent: 0; }
+.blotter .text .skip { margin-block: calc(.25 * var(--line)); }
+.skip a { padding: .1em .5em; margin-left: -.5em; text-decoration: none; }
+.skip a:hover { background: var(--blot-strong); }
 
 @media (min-width: 56rem) {
   .text { -webkit-hyphens: manual; hyphens: manual; }

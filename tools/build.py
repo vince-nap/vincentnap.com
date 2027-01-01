@@ -29,6 +29,7 @@ import sys
 import tomllib
 from collections import defaultdict
 from datetime import datetime, timezone
+from itertools import groupby
 from pathlib import Path
 from types import SimpleNamespace as Thing
 from zoneinfo import ZoneInfo
@@ -299,14 +300,30 @@ def delta(entries, categories):
 </figure>'''
 
 
+def left_out(a, b):
+    """The text between two scraps of one entry."""
+    blocks = [text for _, text in a.entry.blocks]
+    if a.block == b.block:
+        return blocks[a.block][a.end:b.start]
+    return ' '.join([blocks[a.block][a.end:], *blocks[a.block + 1:b.block], blocks[b.block][:b.start]])
+
+
+def quotation(scraps):
+    """What comes from one entry, as one quotation. The date leads to where it starts in the
+    stream, and each "…", where text was left out, to where it goes on."""
+    first, lines = scraps[0], []
+    for before, s in zip([None, *scraps], scraps):
+        if before and left_out(before, s).strip():
+            lines.append(f'<p class="skip"><a href="/#{s.id}" aria-label="Where this goes on in the stream">…</a></p>')
+        lines.append(f'<p lang="{s.entry.lang}">{inline(curly(s.entry.blocks[s.block][1])[s.start:s.end])}</p>')
+    return (f'<blockquote {ink(first.entry.at)}>\n' + '\n'.join(lines)
+            + f'\n<footer><a href="/#{first.id}">{day(first.entry.at)}</a></footer>\n</blockquote>')
+
+
 def scraps_page(out, entries, categories):
     sections = []
     for c in categories:
-        scraps = '\n'.join(
-            f'<blockquote {ink(s.entry.at)}>'
-            f'<p lang="{s.entry.lang}">{inline(curly(s.entry.blocks[s.block][1])[s.start:s.end])}</p>'
-            f'<footer><a href="/#{s.id}">{day(s.entry.at)}</a></footer></blockquote>'
-            for s in c.scraps)
+        scraps = '\n'.join(quotation(list(of_one)) for _, of_one in groupby(c.scraps, key=lambda s: s.entry.id))
         name = html.escape(c.name[0].upper() + c.name[1:])
         sections.append(f'<section class="row" id="{c.slug}">\n<h2 class="margin">{name}</h2>\n'
                         f'<div class="text">\n{scraps}\n</div>\n</section>')

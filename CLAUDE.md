@@ -9,7 +9,8 @@ Work on `main`. `site/` is what is served; its HTML is built, so never edit that
 ## When Vincent pastes writing
 
 Publish it at once, without asking, exactly as it is: no corrections, no title, no trimming, typos
-included. If a slip seems to change the meaning, publish first and mention it afterwards.
+included. One paste is one entry, however long it is. If a slip seems to change the meaning, publish
+first and mention it afterwards.
 
 Stop and ask, in one line, only when:
 
@@ -24,6 +25,9 @@ The steps:
    gives `content/stream/2027-01-31-0914.en.txt` (or `.nl.txt`). If that minute is taken, use the next.
 2. Write the file with the Write tool, not through the shell, so nothing in the text is interpreted.
    Keep line breaks and blank lines. Only lines that were hard-wrapped by another program may be joined.
+   Do not retype more than a few lines, because typos get mended without anyone noticing. Copy the
+   message from the session's log (`~/.claude/projects/*/*.jsonl`, which also has the time it was sent)
+   with a few lines of Python, and check that the file is the same as what was sent.
 3. Look for scraps (below).
 4. `python3 tools/build.py`, commit (`Stream: 2027-01-31-0914`), push to `main`, `tools/deploy.sh`.
    A push alone does not update the site.
@@ -39,8 +43,11 @@ be public, say that it is still in the history.
 Reread the whole stream after each new entry and see whether a thought has come back. The format of
 `content/scraps.toml` is at the top of `tools/build.py`.
 
-- No category before its thought has returned: at least three passages, from at least two entries.
-  Until then, leave it. Most writing stays in the stream only.
+- No category before its thought has returned: at least three passages, each of which takes it further.
+  One long entry can be enough; Vincent asked for that with the first essay. Until then, leave it. Most
+  writing stays in the stream only.
+- Cut sections, not crumbs, and no more of them than the thought needs. Passages from one entry are shown
+  as one quotation, with "…" where text was left out, so they should read on from one to the next.
 - Categories are found, not imposed. Name them in Vincent's own words where that is possible, in lower
   case, as they would read in "Scraps on doubt and money". Rename, merge, split or drop them when the
   writing outgrows them; they are only ever how it seems for now.

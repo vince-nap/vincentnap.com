@@ -14,7 +14,8 @@ content/scraps.toml   ─┘                     site/scraps/index.html   the sc
 - **Time orders the stream.** The ink is blue when a text is new and dries to black over two months
   (`site/ink.js`). The white between two texts grows with the time between them.
 - **Meaning orders the scraps.** That page is blotting paper: it took up some of the ink. The diagram
-  shows from where in the stream each category was cut.
+  shows from where in the stream each category was cut. Passages from one text are shown as one
+  quotation; each "…" leads to the place in the stream where it goes on.
 - A scrap has to match the stream word for word, or the build stops.
 
 No dependencies, no trackers, nothing from other servers. To see it locally:
