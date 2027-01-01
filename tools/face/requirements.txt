@@ -1,6 +1,0 @@
-mediapipe>=0.10
-opencv-python-headless
-numpy
-scipy
-trimesh
-fast-simplification
