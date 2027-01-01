@@ -1,24 +1,30 @@
 # vincentnap.com
 
 A stream of consciousness by Vincent Nap. Everything goes on the main page, newest first. Passages that
-turn out to belong together are cut from it and gathered on a second page.
+turn out to belong together are gathered under a subject, and each subject is a tab.
 
 ```
 what Vincent writes                     what is served
 content/stream/*.txt  ─┐
-                       ├─ tools/build.py ─►  site/index.html          the stream
-content/scraps.toml   ─┘                     site/scraps/index.html   the scraps, by category
-                                             site/feed.xml            the stream as a feed
+                       ├─ tools/build.py ─►  site/index.html             the stream
+content/scraps.toml   ─┘                     site/on/<subject>/          a page per subject
+                                             site/feed.xml               the stream as a feed
 ```
 
-- **Time orders the stream.** The ink is blue when a text is new and dries to black over two months
-  (`site/ink.js`). The white between two texts grows with the time between them.
-- **Meaning orders the scraps.** That page is blotting paper: it took up some of the ink. The diagram
-  shows from where in the stream each category was cut. Passages from one text are shown as one
-  quotation; each "…" leads to the place in the stream where it goes on.
-- A scrap has to match the stream word for word, or the build stops.
+- **The stream.** A red line under a passage says that it also stands under a subject, and leads there.
+  On a wide screen the margin says which.
+- **A subject.** The picture shows from where in the stream its passages come: the stream is the black bar
+  on the left, newest on top. Passages from one text are shown as one quotation; each "…" leads to the
+  place in the stream where it goes on. A passage has to match the stream word for word, or the build stops.
+- **The look.** Black on white in Times New Roman, set in full lines, with red for what is about the text:
+  where you are, dates, subjects. Times New Roman was drawn for The Times, which has a coat of arms in the
+  middle of its name; here it is a bust. Devices without Times New Roman get Tinos, which has the same widths.
+- **The bust** is Marcus Aurelius, Roman, AD 161–180, in the Metropolitan Museum in New York, traced as a
+  linocut from a [photograph by Steerpike](https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Metropolitan_Museum.png)
+  that is in the public domain. `site/bust.svg` is the whole of it, `site/favicon.svg` the head with fewer
+  and heavier strokes. `icon.png` and `card.png` (shown with shared links) are made from these.
 
-No dependencies, no trackers, nothing from other servers. To see it locally:
+No scripts, no dependencies, no trackers, nothing from other servers. To see it locally:
 
 ```sh
 python3 tools/build.py && python3 -m http.server 8000 -d site
@@ -40,6 +46,10 @@ Configure; otherwise deploys will stop.
 
 ## The shelf
 
-The previous site, with the face, the CV, the projects and the theses, is complete on the branch
-`shelf/2026-detroit`, its own README included. To bring it back, point Render at that branch: the
-service → Settings → Branch, then deploy.
+Earlier sites, each complete on a branch of its own:
+
+- `shelf/2026-detroit`: the face, the CV, the projects and the theses.
+- `shelf/2027-blotter`: this site on its first day, in blue ink that dried to black, the subjects on
+  pink blotting paper.
+
+To bring one back, point Render at that branch: the service → Settings → Branch, then deploy.

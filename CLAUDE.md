@@ -2,7 +2,8 @@
 
 Vincent's stream of consciousness. Vincent pastes writing into a Claude Code conversation and it
 goes on the main page, all of it. As the stream grows, Claude cuts passages ("scraps") from it and
-gathers them in categories that seem to be there. README.md explains the site itself.
+gathers them under the subjects that seem to be there, each with a tab of its own. README.md explains
+the site itself.
 
 Work on `main`. `site/` is what is served; its HTML is built, so never edit that by hand.
 
@@ -38,26 +39,33 @@ To change or withdraw an entry, edit or delete its file and do step 4. The build
 still quotes what is gone. Git keeps old versions: if something was withdrawn because it should not
 be public, say that it is still in the history.
 
-## Scraps
+## Scraps and subjects
 
 Reread the whole stream after each new entry and see whether a thought has come back. The format of
 `content/scraps.toml` is at the top of `tools/build.py`.
 
-- No category before its thought has returned: at least three passages, each of which takes it further.
+- The tabs keep track of what Vincent writes about. What an entry mainly argues should be found under
+  one of them: if it is not, that is the first new subject to consider.
+- No subject before its thought has returned: at least three passages, each of which takes it further.
   One long entry can be enough; Vincent asked for that with the first essay. Until then, leave it. Most
   writing stays in the stream only.
 - Cut sections, not crumbs, and no more of them than the thought needs. Passages from one entry are shown
   as one quotation, with "…" where text was left out, so they should read on from one to the next.
-- Categories are found, not imposed. Name them in Vincent's own words where that is possible, in lower
-  case, as they would read in "Scraps on doubt and money". Rename, merge, split or drop them when the
-  writing outgrows them; they are only ever how it seems for now.
+- Subjects are found, not imposed. Name them in Vincent's own words where that is possible, in one to
+  three words, in lower case; the tab gets its capital from the build. Rename, merge, split or drop them
+  when the writing outgrows them; they are only ever how it seems for now.
+- A passage may be under two subjects, if it is exactly the same passage in both.
 - A scrap is a passage word for word, from a clause to a few sentences, that can stand by itself.
   Never reword one, and never add a summary or comment to the site.
 - Say in the conversation what was cut and why it seems to belong together, so Vincent can disagree.
 
 ## Design
 
-On the stream only time gives order: the ink dries from blue to black with age, and white space
-between entries is silence, so do not use either for anything else. On the scraps meaning gives
-order, and the margins trade places. Nothing on the site is in Vincent's voice except what Vincent
-wrote.
+What Vincent asked for on 1 January 2027: the feel of a mainstream website; black text on white in Times
+New Roman, justified so that it fills; red details; a Roman bust as the logo; the stream kept as a
+feature, and tabs for the subjects.
+
+Red is for what is about the text (where you are, dates, subjects, the line under a passage that is also
+elsewhere), never for the text itself; the large initial of a long entry is the one exception. Everything
+shares the two edges of one column. The page is white on every device, so there is no dark version.
+Nothing on the site is in Vincent's voice except what Vincent wrote.
