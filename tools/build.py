@@ -11,12 +11,13 @@ content/stream/2027-01-31-0914.en.txt
     lone "---" mean something. Straight quotes are shown curly. The rest appears as written.
 
 content/scraps.toml
-    Passages cut from the stream, per subject. Each subject is a tab with a page of its own.
+    Passages cut from the stream, per topic. Each topic has a page of its own, in the list
+    under "Topics".
     A passage must be in its entry word for word, once, within one paragraph; otherwise the
-    build stops, so nothing is ever misquoted. It may be under more than one subject.
+    build stops, so nothing is ever misquoted. It may be under more than one topic.
 
         [[category]]
-        name = "doubt"              # the tab will say "Doubt"
+        name = "doubt"              # the list will say "Doubt"
         slug = "doubt"              # the page will be /on/doubt/
         [[category.scrap]]
         from = "2027-01-31-0914"
@@ -25,7 +26,6 @@ content/scraps.toml
 import argparse
 import hashlib
 import html
-import math
 import re
 import shutil
 import sys
@@ -40,8 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 URL = 'https://www.vincentnap.com'  # vincentnap.com redirects here
 AMSTERDAM = ZoneInfo('Europe/Amsterdam')
 NOW = datetime.now(timezone.utc)
-LONG = 150  # words from which an entry opens with a large initial, if that is a capital
-BUST = (528, 657)  # size of site/aurelius.webp
+BUST = (264, 328)  # size of site/aurelius.webp
 
 
 def stop(message):
@@ -166,7 +165,7 @@ def inline(text, links=True):
 
 def block_html(entry, n, lifted=True):
     """One paragraph. In the stream its lifted passages are underlined and lead to where they stand
-    under their subject. The margin has the subjects as links too, for those with a mouse and a wide
+    under their topic. The margin has the topics as links too, for those with a mouse and a wide
     screen; for everyone else the passage itself is the link."""
     kind, text = entry.blocks[n]
     if kind == 'break':
@@ -200,9 +199,12 @@ def asset(out, name):
 
 
 def page(out, categories, *, path, title, about, main):
-    tabs = [('/', 'Stream'), *((c.path, title_of(c)) for c in categories)]
-    tabs = '\n'.join(f'<li><a href="{to}"{" aria-current=page" if to == path else ""}>{name}</a></li>' for to, name in tabs)
-    logo = 'h1' if path == '/' else 'p'
+    def link(to, name):
+        return f'<a href="{to}"{" aria-current=page" if to == path else ""}>{name}</a>'
+    nav, logo = link('/', 'Stream'), 'h1' if path == '/' else 'p'
+    if categories:
+        listed = '\n'.join(f'<li>{link(c.path, title_of(c))}</li>' for c in categories)
+        nav += f'\n<details{"" if path == "/" else " class=here"}>\n<summary>Topics</summary>\n<ul>\n{listed}\n</ul>\n</details>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -217,7 +219,7 @@ def page(out, categories, *, path, title, about, main):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{about}">
 <meta property="og:image" content="{URL}{asset(out, 'card.png')}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="{asset(out, 'icon.png')}" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="{asset(out, 'touch.png')}">
 <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="Vincent Nap">
@@ -226,10 +228,8 @@ def page(out, categories, *, path, title, about, main):
 <body>
 <header>
 <{logo} class="logo"><a href="/"><img src="{asset(out, 'aurelius.webp')}" alt="Vincent Nap" width="{BUST[0]}" height="{BUST[1]}"></a></{logo}>
-<nav aria-label="Subjects">
-<ul class="tabs">
-{tabs}
-</ul>
+<nav>
+{nav}
 </nav>
 </header>
 <main>
@@ -240,61 +240,18 @@ def page(out, categories, *, path, title, about, main):
 '''
 
 
-def initial(entry):
-    """Whether the entry opens with a large initial. A small letter does not fill the three lines."""
-    kind, text = entry.blocks[0]
-    first = re.search(r'[^\W_]', text)
-    return kind == 'text' and entry.words >= LONG and first and not first[0].islower()
-
-
 def stream_page(out, entries, categories):
     articles = []
     for e in entries:
         text = '\n'.join(block_html(e, n) for n in range(len(e.blocks)))
-        long = ' long' if initial(e) else ''
         articles.append(f'''<article id="{e.id}">
 <a class="date" href="#{e.id}"><time datetime="{e.at.isoformat(timespec="minutes")}">{day(e.at)}, {e.at:%H:%M}</time></a>
-<div class="text{long}" lang="{e.lang}">
+<div class="text" lang="{e.lang}">
 {text}
 </div>
 </article>''')
     return page(out, categories, path='/', title='Vincent Nap', about='Vincent Nap, a stream of consciousness.',
                 main='\n'.join(articles) or '<p>Nothing written yet.</p>')
-
-
-def delta(entries, categories, here):
-    """The stream on the left, newest on top and as long as the writing is. What was cut from it runs
-    to the subjects on the right; the one this page is about is in red and is the page's heading."""
-    thin = min(1, math.sqrt(40 / sum(len(c.scraps) for c in categories)))
-    lengths = [max(e.words, 20) for e in entries]
-    y, top, bed, runs = 0, {}, [], {}
-    for e, length in zip(entries, lengths):
-        height = length / sum(lengths) * 100
-        top[e.id] = (y, height)
-        bed.append(f'<path d="M0 {y:.2f}V{y + height - min(.6, height / 4):.2f}"/>')
-        y += height
-    for i, c in enumerate(categories):
-        end, paths = (i + .5) / len(categories) * 100, []
-        for s in c.scraps:
-            start, height = top[s.entry.id]
-            before = sum(len(t) for _, t in s.entry.blocks[:s.block]) + (s.start + s.end) / 2
-            y = start + height * before / max(1, sum(len(t) for _, t in s.entry.blocks))
-            width = max(1.25, thin * min(9, math.sqrt(len(s.text.split()))))
-            paths.append(f'<path d="M0 {y:.2f}C45 {y:.2f} 55 {end:.2f} 100 {end:.2f}" stroke-width="{width:.1f}"/>')
-        runs[c.slug] = ''.join(paths)
-    others = ''.join(run for slug, run in runs.items() if slug != here.slug)
-    names = '\n'.join(f'<li><h1>{title_of(c)}</h1></li>' if c is here else
-                      f'<li><a href="{c.path}">{title_of(c)}</a></li>' for c in categories)
-    return f'''<figure class="delta">
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-<g class="others">{others}</g>
-<g class="here">{runs[here.slug]}</g>
-<g class="bed">{"".join(bed)}</g>
-</svg>
-<ul>
-{names}
-</ul>
-</figure>'''
 
 
 def left_out(a, b):
@@ -320,11 +277,11 @@ def quotation(scraps, here):
             + f'\n<footer><a class="date" href="/#{first.id}">{day(first.entry.at)}</a></footer>\n</blockquote>')
 
 
-def subject_page(out, entries, categories, here):
+def topic_page(out, entries, categories, here):
     quotations = [quotation(list(of_one), here) for _, of_one in groupby(here.scraps, key=lambda s: s.entry.id)]
     return page(out, categories, path=here.path, title=f'{title_of(here)} – Vincent Nap',
                 about=f'Vincent Nap on {html.escape(here.name)}.',
-                main='\n'.join([delta(entries, categories, here), *quotations]))
+                main='\n'.join([f'<h1 class="topic">{title_of(here)}</h1>', *quotations]))
 
 
 def feed(entries):
@@ -356,14 +313,14 @@ def main():
     shutil.rmtree(out / 'on', ignore_errors=True)  # nothing but the pages made here is ever in there
     for c in categories:
         (out / 'on' / c.slug).mkdir(parents=True)
-        (out / 'on' / c.slug / 'index.html').write_text(subject_page(out, entries, categories, c), 'utf-8')
-    if categories:  # on its first day the site had all subjects on one page, /scraps/
+        (out / 'on' / c.slug / 'index.html').write_text(topic_page(out, entries, categories, c), 'utf-8')
+    if categories:  # on its first day the site had all topics on one page, /scraps/
         (out / 'scraps').mkdir(exist_ok=True)
         (out / 'scraps' / 'index.html').write_text(
             f'<!doctype html>\n<meta charset="utf-8">\n<title>Vincent Nap</title>\n<meta name="robots" content="noindex">\n'
             f'<meta http-equiv="refresh" content="0; url={categories[0].path}">\n<a href="{categories[0].path}">{title_of(categories[0])}</a>\n', 'utf-8')
     print(f'{len(entries)} entries, {sum(e.words for e in entries)} words, '
-          f'{sum(len(c.scraps) for c in categories)} scraps under {len(categories)} subjects')
+          f'{sum(len(c.scraps) for c in categories)} scraps under {len(categories)} topics')
 
 
 if __name__ == '__main__':

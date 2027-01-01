@@ -2,8 +2,8 @@
 
 Vincent's stream of consciousness. Vincent pastes writing into a Claude Code conversation and it
 goes on the main page, all of it. As the stream grows, Claude cuts passages ("scraps") from it and
-gathers them under the subjects that seem to be there, each with a tab of its own. README.md explains
-the site itself.
+gathers them under the topics that seem to be there, each with a page of its own, listed under the
+dropdown "Topics". README.md explains the site itself.
 
 Work on `main`. `site/` is what is served; its HTML is built, so never edit that by hand.
 
@@ -44,36 +44,40 @@ To change or withdraw an entry, edit or delete its file and do step 5. The build
 still quotes what is gone. Git keeps old versions: if something was withdrawn because it should not
 be public, say that it is still in the history.
 
-## Scraps and subjects
+## Scraps and topics
 
 Reread the whole stream after each new entry and see whether a thought has come back. The format of
 `content/scraps.toml` is at the top of `tools/build.py`.
 
-- The tabs keep track of what Vincent writes about. What an entry mainly argues should be found under
-  one of them: if it is not, that is the first new subject to consider.
-- No subject before its thought has returned: at least three passages, each of which takes it further.
+- The topics keep track of what Vincent writes about. What an entry mainly argues should be found under
+  one of them: if it is not, that is the first new topic to consider.
+- No topic before its thought has returned: at least three passages, each of which takes it further.
   One long entry can be enough; Vincent asked for that with the first essay. Until then, leave it. Most
   writing stays in the stream only.
 - Cut sections, not crumbs, and no more of them than the thought needs. Passages from one entry are shown
   as one quotation, with "…" where text was left out, so they should read on from one to the next.
-- Subjects are found, not imposed. Name them in Vincent's own words where that is possible, in one to
-  three words, in lower case; the tab gets its capital from the build. Rename, merge, split or drop them
+- Topics are found, not imposed. Name them in Vincent's own words where that is possible, in one to
+  three words, in lower case; the list gets its capitals from the build. Rename, merge, split or drop them
   when the writing outgrows them; they are only ever how it seems for now.
-- A passage may be under two subjects, if it is exactly the same passage in both.
+- A passage may be under two topics, if it is exactly the same passage in both.
 - A scrap is a passage word for word, from a clause to a few sentences, that can stand by itself.
   Never reword one, and never add a summary or comment to the site.
 - Say in the conversation what was cut and why it seems to belong together, so Vincent can disagree.
 
 ## Design
 
-What Vincent asked for on 1 January 2027: the feel of a mainstream website; black text on white in Times
-New Roman, justified so that it fills; red details; the stream kept as a feature, and tabs for the
-subjects. At the left top an actual Roman bust of Marcus Aurelius, a photograph; the name in large
-letters and a drawn bust were there first and Vincent had them taken out. So no name on the page: it is
-only in the title of the browser tab and, for those who cannot see the bust, in its description.
+What Vincent asked for on 1 January 2027, in this order: the feel of a mainstream website; black text on
+white in Times New Roman, justified so that it fills; red details; the stream kept as a feature; at the
+left top an actual Roman bust of Marcus Aurelius, a photograph; no name on the page (it is only in the
+title of the browser tab and, for those who cannot see the bust, in its description); all of it more
+humble; the topics under a dropdown.
 
-Red is for what is about the text (where you are, dates, subjects, the line under a passage that is also
-elsewhere), never for the text itself; the large initial of a long entry is the one exception. Everything
-shares the two edges of one column; only a wide screen has the bust in the margin left of it and the
-names of the subjects in the margin right of it. The page is white on every device, so there is no dark
+Humble means that nothing is larger, heavier or redder than it has to be: a small bust, type of an ordinary
+size, headings a third larger than the text, hairlines, no filled shapes, no effects. Before adding
+something, see whether the page can do without it. A bust four times as wide, red tabs, a large red initial
+and a picture of the lines from the stream to its topics have been there and went for this reason.
+
+Red is for what is about the text (where you are, dates, topics, the line under a passage that is also
+elsewhere), never for the text itself. Everything shares the two edges of one column; only a wide screen has
+the names of the topics in the margin right of it. The page is white on every device, so there is no dark
 version. Nothing on the site is in Vincent's voice except what Vincent wrote.

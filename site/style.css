@@ -1,14 +1,16 @@
 /* vincentnap.com
 
-   Black on white in Times New Roman, set in full lines. Red is for what is about the text and not
-   the text itself: where you are, dates, subjects, and the pencil line under a passage that also
-   stands under a subject. */
+   Black on white in Times New Roman, set in full lines, and nothing larger than it has to be. Red is for
+   what is about the text and not the text itself: where you are, dates, topics, and the thin line under
+   a passage that also stands under a topic. */
 
 :root {
   color-scheme: only light;
   --red: #c4161c;
-  --column: 44rem;
-  --size: clamp(1.125rem, 1.05rem + .33vw, 1.3125rem);
+  --pale: #e3a0a2;
+  --grey: #bdbdbd;
+  --column: 38rem;
+  --size: clamp(1.0625rem, 1.02rem + .18vw, 1.1875rem);
   --line: calc(var(--size) * 1.5);
 }
 
@@ -24,35 +26,39 @@ body {
 }
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { color: var(--red); }
-a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 ::selection { background: var(--red); color: #fff; }
-h1, h2, p, blockquote, figure, ul { margin: 0; padding: 0; }
+h1, h2, p, blockquote, ul { margin: 0; padding: 0; }
 h1, h2 { font: inherit; }
 ul { list-style: none; }
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  .tabs [aria-current] { view-transition-name: tab; }  /* the red slides from one tab to the next */
-  ::view-transition-old(tab), ::view-transition-new(tab) { height: 100%; object-fit: cover; overflow: clip; }
-}
 
-/* the bust, at the left top: in the margin beside the column, or where there is none, on the line above it */
-header { position: relative; }
-.logo { width: clamp(7rem, 24vw, 11rem); }
+/* the bust, and beside it the stream and the topics */
+header { position: relative; z-index: 1; display: flex; align-items: flex-end; column-gap: 1.25rem; border-bottom: 1px solid var(--grey); }
+.logo { flex: none; width: 4.25rem; }
 .logo a, .logo img { display: block; }
 .logo img { width: 100%; height: auto; }
-@media (min-width: 75rem) {
-  .logo { position: absolute; top: 0; right: calc(100% + 2rem); width: min(16rem, calc(50vw - var(--column) / 2 - 3.25rem)); }
-}
+nav { display: flex; column-gap: 1.5em; line-height: 1.25; }
+nav a, summary { display: block; padding: .5em; margin: 0 -.5em; text-decoration: none; }
+nav [aria-current], .here > summary { color: var(--red); }
 
-.tabs { display: flex; flex-wrap: wrap; border-top: 2px solid; }
-.tabs li { flex: 1 1 auto; border-bottom: 1px solid #000; }
-.tabs a { display: block; padding: .5em .4em; line-height: 1.25; text-align: center; text-decoration: none; }
-.tabs [aria-current] { background: var(--red); color: #fff; }
+/* the topics drop down. The open list has a sheet under it as large as the window, which is part of
+   the word "Topics": a click anywhere else closes the list. */
+summary { list-style: none; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; display: inline-block; width: .36em; height: .36em; margin-left: .4em; border: solid; border-width: 0 1px 1px 0; transform: translateY(-.2em) rotate(45deg); }
+details:not([open]) > summary:hover { color: var(--red); }
+[open] > summary::after { transform: rotate(225deg); }
+[open] > summary::before { content: ""; position: fixed; inset: 0; z-index: 1; cursor: default; }
+.logo, nav > a, details ul { position: relative; z-index: 2; }
+details ul { position: absolute; top: 100%; max-height: 70vh; overflow: auto; margin: 0 0 0 calc(-.75em - 1px); padding: .4em 0; background: #fff; border: 1px solid var(--grey); overflow-wrap: anywhere; }
+details li a { margin: 0; padding: .35em .75em; }
+details li a:focus-visible { outline-offset: -2px; }  /* on the inside, because the list cuts off what is outside */
 
 /* text */
-main { container-type: inline-size; padding-top: calc(1.5 * var(--line)); }
-.date { display: inline-block; margin-bottom: .2em; color: var(--red); text-decoration: none; }
+main { padding-top: var(--line); }
+.date { display: inline-block; font-size: .85em; color: var(--red); text-decoration: none; }
 .date:hover { text-decoration: underline; }
+.topic, .text h2 { font-size: 1.35em; line-height: 1.25; margin-bottom: .4em; text-align: left; }
 .text {
   position: relative;
   text-align: justify;  /* and so no text-wrap: pretty, which opens gaps in full lines to lengthen the last */
@@ -62,40 +68,25 @@ main { container-type: inline-size; padding-top: calc(1.5 * var(--line)); }
 .text p + p { text-indent: 1.5em; }
 .text blockquote { margin: 0 1.5em; }
 .text blockquote + p, hr + p { text-indent: 0; }
-.text h2 { font-size: 1.4em; font-weight: 700; line-height: 1.25; text-align: left; margin-bottom: .3em; }
 hr { border: 0; height: var(--line); text-align: center; color: var(--red); }
 hr::before { content: "*"; }
-/* three lines high: from the top of the capitals on the first to the foot of the third */
-.long > p:first-child::first-letter { float: left; font-size: 5.55em; line-height: .798; margin-left: -.018em; padding-right: .06em; color: var(--red); }
-@supports (-moz-appearance: none) {  /* Firefox fits the box to the ink and leaves the line-height out of it */
-  .long > p:first-child::first-letter { margin-top: .077em; margin-bottom: -.16em; }
-}
 
 /* the stream */
-article + article { margin-top: calc(1.5 * var(--line)); padding-top: calc(1.5 * var(--line)); border-top: 1px solid; }
+article + article { margin-top: calc(2 * var(--line)); }
 article { scroll-margin-top: var(--line); }
-.lift { text-decoration-line: underline; scroll-margin-top: 30vh; }
+.lift { text-decoration-line: underline; text-decoration-color: var(--pale); scroll-margin-top: 30vh; }
+.lift:hover { text-decoration-color: var(--red); }
 .note { display: none; }
 
-/* a subject: the stream on the left runs to its name */
-.delta { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .7rem; margin-bottom: calc(1.5 * var(--line)); }
-.delta svg { width: calc(100% - 3.5px); margin-left: 3.5px; height: 0; min-height: 100%; overflow: visible; }
-.delta path { fill: none; vector-effect: non-scaling-stroke; }
-.delta .others { stroke: #c9c9c9; }
-.delta .here { stroke: var(--red); }
-.delta .bed { stroke: #000; stroke-width: 7px; }
-.delta ul { display: grid; grid-auto-rows: 1fr; min-height: 12rem; }
-.delta li { display: flex; align-items: center; min-height: 2.6em; max-width: min(18em, 62cqi); line-height: 1.15; }
-.delta h1 { font-size: min(2.2em, 10cqi); text-wrap: balance; }
-.delta a { text-decoration: none; }
+/* a topic */
 blockquote.text p { text-indent: 0; scroll-margin-top: 30vh; }
 blockquote.text + blockquote.text { margin-top: calc(1.5 * var(--line)); }
 .skip a { color: var(--red); text-decoration: none; padding: .1em .5em; margin-left: -.5em; }
 blockquote footer { margin-top: calc(.5 * var(--line)); }
 
-@media (min-width: 75rem) {
+@media (min-width: 64rem) {
   .note { display: inline; }  /* inline, so that it stands beside the line the passage starts on */
-  .text .note { position: absolute; left: calc(100% + 1.5rem); width: 14rem; font-size: .85em; font-style: italic; line-height: 1.2; margin-top: .25em; text-align: left; text-indent: 0; }
+  .text .note { position: absolute; left: calc(100% + 1.25rem); width: 11rem; font-size: .8em; font-style: italic; line-height: 1.2; margin-top: .3em; text-align: left; text-indent: 0; }
   .note a { color: var(--red); text-decoration: none; }
   .note a:hover { text-decoration: underline; }
 }

@@ -1,23 +1,25 @@
 # vincentnap.com
 
 A stream of consciousness by Vincent Nap. Everything goes on the main page, newest first. Passages that
-turn out to belong together are gathered under a subject, and each subject is a tab.
+turn out to belong together are gathered under a topic, and the topics are under a dropdown.
 
 ```
 what Vincent writes                     what is served
 content/stream/*.txt  ─┐
                        ├─ tools/build.py ─►  site/index.html             the stream
-content/scraps.toml   ─┘                     site/on/<subject>/          a page per subject
+content/scraps.toml   ─┘                     site/on/<topic>/            a page per topic
                                              site/feed.xml               the stream as a feed
 ```
 
-- **The stream.** A red line under a passage says that it also stands under a subject, and leads there.
+- **The stream.** A thin red line under a passage says that it also stands under a topic, and leads there.
   On a wide screen the margin says which.
-- **A subject.** The picture shows from where in the stream its passages come: the stream is the black bar
-  on the left, newest on top. Passages from one text are shown as one quotation; each "…" leads to the
-  place in the stream where it goes on. A passage has to match the stream word for word, or the build stops.
-- **The look.** Black on white in Times New Roman, set in full lines, with red for what is about the text:
-  where you are, dates, subjects. Devices without Times New Roman get Tinos, which has the same widths.
+- **A topic.** Passages from one text are shown as one quotation; each "…" leads to the place in the stream
+  where it goes on. A passage has to match the stream word for word, or the build stops.
+- **The dropdown** is a plain `<details>` and needs no script. While it is open, the word "Topics" has an
+  invisible sheet as large as the window, so a click anywhere else closes it.
+- **The look.** Black on white in Times New Roman, set in full lines, and nothing larger than it has to be,
+  with red for what is about the text: where you are, dates, topics. Devices without Times New Roman get
+  Tinos, which has the same widths.
 - **The bust** is Marcus Aurelius, Roman, AD 161–180, in the Metropolitan Museum in New York. It was cut out
   of a [photograph by Steerpike](https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Metropolitan_Museum.png)
   that is in the public domain, and got a little more light and less of the yellow. `site/aurelius.webp` is
@@ -49,9 +51,11 @@ Configure; otherwise deploys will stop.
 Earlier sites, each complete on a branch of its own:
 
 - `shelf/2026-detroit`: the face, the CV, the projects and the theses.
-- `shelf/2027-blotter`: this site on its first day, in blue ink that dried to black, the subjects on
+- `shelf/2027-blotter`: this site on its first day, in blue ink that dried to black, its topics on
   pink blotting paper.
 
-The present look began with the name in large letters around a drawn bust: commit `8220e54`.
+The present look began louder: with the name in large letters around a drawn bust (commit `8220e54`), then
+with the photograph large in the margin, red tabs, and a picture of the lines that run from the stream to
+its topics (commit `45dda7b`).
 
 To bring one back, point Render at that branch: the service → Settings → Branch, then deploy.
